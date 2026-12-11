@@ -21,7 +21,6 @@ export const PROJECTS = [
 
 // Short list under the gallery, one line each (live link if up, else the repo). `line` also feeds the "Now" sentence.
 export const MORE = [
-  { name: "synthwave-drive", title: "Synthwave Drive", line: "an endless neon road that moves to the beat of any song" },
   { name: "koi-pond", title: "Koi Pond", line: "a WebGL koi pond with ripples you make yourself" },
   { name: "llm-microscope", title: "LLM Microscope", line: "GPT-2 running in your browser, with its attention on show" },
   { name: "devpulse", title: "DevPulse", line: "a live status board for all my projects" },
