@@ -29,7 +29,6 @@ I build web apps, data tools and real-time browser graphics, mostly with TypeScr
 ### More projects
 
 <!-- GEN:also:START -->
-- **[Synthwave Drive](https://vincentwesley.github.io/synthwave-drive/)**: an endless neon road that moves to the beat of any song
 - **[Koi Pond](https://vincentwesley.github.io/koi-pond/)**: a WebGL koi pond with ripples you make yourself
 - **[LLM Microscope](https://github.com/vincentwesley/llm-microscope)**: GPT-2 running in your browser, with its attention on show
 - **[DevPulse](https://devpulse.vwesley.workers.dev/)**: a live status board for all my projects

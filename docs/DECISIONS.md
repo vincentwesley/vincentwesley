@@ -29,8 +29,9 @@ The data is now real (DevPulse), not placeholders. The owner explicitly asked fo
 **P9. Featured cards: black-hole, sdf-forge, MetaLensVGC, safe-regex.**
 Each is live with 100% 30-day uptime, polished, and visually or technically striking. Together they cover graphics, tools, data and security.
 
-**P10. "More from the atelier" lists glass-compiler, sg-time-machine, synthwave-drive, koi-pond, devpulse and the Chrome extensions.**
+**P10. "More from the atelier" lists glass-compiler, sg-time-machine, koi-pond, devpulse and the Chrome extensions.**
 These are real, public projects that are either live or released. Pagehold ("coming soon") and little-sql (a stub) are left out until they're finished.
+Synthwave Drive was removed from the profile at the owner's request on 11 Dec 2026.
 
 **P11. Pins, in order: black-hole, sdf-forge, MetaLensVGC, safe-regex, glass-compiler, sg-time-machine.**
 Skimmers read pins first (RESEARCH §7). This order leads with the strongest visual and ends with data. llm-microscope would qualify, but its Pages site is down.

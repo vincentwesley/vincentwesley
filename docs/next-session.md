@@ -1,3 +1,10 @@
+## Status
+- Status: Shipped
+- Updated: 2026-12-11
+- This session: removed Synthwave Drive from the profile at Vin's request (README "More projects", `MORE` in projects.mjs, repo-surface.md, DECISIONS P10)
+- Next step: nothing; only update when a project ships
+- Waiting on Vin: merge the PR that removes Synthwave Drive
+
 > Update at the end of any session that changed state. Keep it lean.
 
 Continue work on the **GitHub profile** (repo `vincentwesley/vincentwesley`, folder `vincentwesley-profile`, shows at github.com/vincentwesley once the repo is public).
