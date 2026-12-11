@@ -7,7 +7,7 @@
 I build web apps, data tools and real-time browser graphics, mostly with TypeScript, WebGL and Cloudflare.<br>I run **Vin’s Atelier**, my one-person studio: everything below is designed, built and kept running by me.
 
 <!-- GEN:now:START -->
-**Now:** working on [Glass Compiler](https://vincentwesley.github.io/glass-compiler/), a compiler you can see through, stage by stage.
+**Now:** working on [SG Time Machine](https://vincentwesley.github.io/sg-time-machine/), Singapore’s live open data, archived on a time slider.
 <!-- GEN:now:END -->
 
 ### My website
