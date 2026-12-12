@@ -14,6 +14,7 @@ test("mdEsc escapes markdown metacharacters", () => {
 test("safeUrl allow-list", () => {
   assert.ok(safeUrl("https://vincentwesley.github.io/black-hole/"));
   assert.ok(safeUrl("https://metalensvgc.pages.dev"));
+  assert.ok(safeUrl("https://mosspdf.pages.dev/"));
   assert.ok(safeUrl("https://devpulse.vwesley.workers.dev/x"));
   assert.ok(safeUrl("https://github.com/vincentwesley/a"));
   assert.equal(safeUrl("https://other.pages.dev"), null);

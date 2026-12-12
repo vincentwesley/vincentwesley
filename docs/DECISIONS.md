@@ -80,3 +80,6 @@ The vwesley.dev brand card carries the </Atelier> logo, so the footer logo is re
 
 **P25. Theme-matched screenshots, captured locally; DevPulse screenshots dropped.**
 The dark tile embeds a dark-mode capture and the light tile a light-mode one (`assets/shots-src/<name>-{dark,light}.webp`, 1600x900). They are made by hand with `node scripts/art/capture.mjs` (playwright, local only, never CI) by forcing each site's own theme key, then sharp-cropped to 800x450 by the build. DevPulse stays for live/up and links only; its screenshot download, `shotFile` and `assets/shots/` are gone. `social.mjs` uses the dark captures.
+
+**P26. MossPDF and Squeeze join "More projects"; Editelier and little-sql wait until they ship (2026-12-12).**
+The tracker asked for MossPDF, Squeeze, Little SQL and Editelier. MossPDF (live at mosspdf.pages.dev) and Squeeze (live at vincentwesley.github.io/squeeze) are shipped, so they are added to `MORE` with lines taken from their own READMEs, and `mosspdf.pages.dev` joins the link allow-list. Editelier is an early scaffold (its README says "Status: early scaffold (M0)") and little-sql's README has no description yet, so listing them would claim work that isn't there; per "Done when" (shipped projects only) they are left out until each ships.

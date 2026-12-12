@@ -26,4 +26,6 @@ export const MORE = [
   { name: "devpulse", title: "DevPulse", line: "a live status board for all my projects" },
   { name: "tldr-panel", title: "TL;DR Panel", line: "a Chrome extension that summarises any page on your device" },
   { name: "clearslip", title: "Clearslip", line: "a Chrome ad blocker that shows you what it blocked" },
+  { name: "mosspdf", title: "MossPDF", line: "private PDF tools that run entirely in your browser" },
+  { name: "squeeze", title: "Squeeze", line: "DEFLATE, zlib, gzip and PNG written from scratch in TypeScript" },
 ];

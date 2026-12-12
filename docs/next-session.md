@@ -1,9 +1,9 @@
 ## Status
-- Status: Shipped
-- Updated: 2026-12-11
-- This session: removed Synthwave Drive from the profile at Vin's request (README "More projects", `MORE` in projects.mjs, repo-surface.md, DECISIONS P10)
-- Next step: nothing; only update when a project ships
-- Waiting on Vin: merge the PR that removes Synthwave Drive
+- Status: In review
+- Updated: 2026-12-12
+- This session: added MossPDF and Squeeze to "More projects" (`MORE` in projects.mjs, README GEN:also), allowed `mosspdf.pages.dev` links (DECISIONS P26)
+- Next step: add Editelier and little-sql to `MORE` once each ships (lines below)
+- Waiting on Vin: merge the PR that adds MossPDF and Squeeze
 
 > Update at the end of any session that changed state. Keep it lean.
 
@@ -34,5 +34,7 @@ Profile fields: the owner keeps the current name, bio and avatar as they are (20
 ## Known gaps / ideas
 1. llm-microscope belongs in the pins and list once its Pages site is deployed (add to `PROJECTS`; add its host to the allow-list in `build.mjs`).
 2. The GitHub mobile app may always show the light variant (unverified).
+3. Editelier (scaffold, site editelier.pages.dev) and little-sql (README has no description yet) are left out until they ship (P26). When they do, add them to `MORE`, with `editelier.pages.dev` in the `HOSTS` allow-list in `build.mjs`, and take each line from its README.
+4. Squeeze and MossPDF link to their live sites only if DevPulse reports a homepage that is up; otherwise the build links the repo. Squeeze's repo homepage was unset in Nov (`repo-surface.md`).
 
 Report outcomes only. Owner steps go last.
