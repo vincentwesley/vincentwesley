@@ -1,9 +1,9 @@
 ## Status
 - Status: In review
 - Updated: 2026-12-12
-- This session: added MossPDF and Squeeze to "More projects" (`MORE` in projects.mjs, README GEN:also), allowed `mosspdf.pages.dev` links (DECISIONS P26)
+- This session: added MossPDF and Squeeze to "More projects" (P26); dropped scrapped AccessEase from `docs/repo-surface.md` (sg-rail and gfx-kit were never on the profile)
 - Next step: add Editelier and little-sql to `MORE` once each ships (lines below)
-- Waiting on Vin: merge the PR that adds MossPDF and Squeeze
+- Waiting on Vin: merge the PR that adds MossPDF and Squeeze, then the stacked PR that drops AccessEase
 
 > Update at the end of any session that changed state. Keep it lean.
 
