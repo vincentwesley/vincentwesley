@@ -14,7 +14,7 @@ import site from "./art/site.mjs";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DEVPULSE = "https://devpulse.vwesley.workers.dev";
 const NAME_RE = /^[A-Za-z0-9._-]{1,100}$/;
-const HOSTS = new Set(["vincentwesley.github.io", "metalensvgc.pages.dev", "devpulse.vwesley.workers.dev", "vwesley.dev", "github.com"]);
+const HOSTS = new Set(["vincentwesley.github.io", "metalensvgc.pages.dev", "mosspdf.pages.dev", "devpulse.vwesley.workers.dev", "vwesley.dev", "github.com"]);
 
 // ---------- pure helpers (unit-tested) ----------
 export const mdEsc = (s) => String(s ?? "").replace(/[\\[\]()<>`*_|]/g, "\\$&");
