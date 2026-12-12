@@ -34,6 +34,8 @@ I build web apps, data tools and real-time browser graphics, mostly with TypeScr
 - **[DevPulse](https://devpulse.vwesley.workers.dev/)**: a live status board for all my projects
 - **[TL;DR Panel](https://github.com/vincentwesley/tldr-panel)**: a Chrome extension that summarises any page on your device
 - **[Clearslip](https://github.com/vincentwesley/clearslip)**: a Chrome ad blocker that shows you what it blocked
+- **[MossPDF](https://mosspdf.pages.dev/)**: private PDF tools that run entirely in your browser
+- **[Squeeze](https://vincentwesley.github.io/squeeze/)**: DEFLATE, zlib, gzip and PNG written from scratch in TypeScript
 <!-- GEN:also:END -->
 
 <br>
