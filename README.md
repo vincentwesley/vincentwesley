@@ -7,7 +7,7 @@
 I build web apps, data tools and real-time browser graphics, mostly with TypeScript, WebGL and Cloudflare.<br>I run **Vin’s Atelier**, my one-person studio: everything below is designed, built and kept running by me.
 
 <!-- GEN:now:START -->
-**Now:** working on [SG Time Machine](https://vincentwesley.github.io/sg-time-machine/), Singapore’s live open data, archived on a time slider.
+**Now:** working on [MetaLens VGC](https://metalensvgc.pages.dev/), Pokémon VGC metagame stats from real tournament data.
 <!-- GEN:now:END -->
 
 ### My website
@@ -31,7 +31,7 @@ I build web apps, data tools and real-time browser graphics, mostly with TypeScr
 <!-- GEN:also:START -->
 - **[Koi Pond](https://vincentwesley.github.io/koi-pond/)**: a WebGL koi pond with ripples you make yourself
 - **[LLM Microscope](https://github.com/vincentwesley/llm-microscope)**: GPT-2 running in your browser, with its attention on show
-- **[DevPulse](https://devpulse.vwesley.workers.dev/)**: a live status board for all my projects
+- **[DevPulse](https://github.com/vincentwesley/devpulse)**: a live status board for all my projects
 - **[TL;DR Panel](https://github.com/vincentwesley/tldr-panel)**: a Chrome extension that summarises any page on your device
 - **[Clearslip](https://github.com/vincentwesley/clearslip)**: a Chrome ad blocker that shows you what it blocked
 <!-- GEN:also:END -->
