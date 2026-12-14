@@ -7,7 +7,7 @@
 I build tools you can open up and watch work: a compiler and WebAssembly VM, a regex engine that can’t hang, PDF tools that never upload your files, and live maps of Singapore’s open data. Everything here is designed, built and kept running by me as **Vin’s Atelier**.
 
 <!-- GEN:now:START -->
-**Now:** working on [SG Time Machine](https://vincentwesley.github.io/sg-time-machine/), Singapore’s live open data, archived on a time slider.
+**Now:** working on [MetaLens VGC](https://metalensvgc.pages.dev/), Pokémon VGC metagame stats from real tournament data.
 <!-- GEN:now:END -->
 
 ### Featured
