@@ -84,3 +84,11 @@ The dark tile embeds a dark-mode capture and the light tile a light-mode one (`a
 
 **P26. MossPDF and Squeeze join "More projects"; Editelier and little-sql wait until they ship (2026-12-12).**
 The tracker asked for MossPDF, Squeeze, Little SQL and Editelier. MossPDF (live at mosspdf.pages.dev) and Squeeze (live at vincentwesley.github.io/squeeze) are shipped, so they are added to `MORE` with lines taken from their own READMEs, and `mosspdf.pages.dev` joins the link allow-list. Editelier is an early scaffold (its README says "Status: early scaffold (M0)") and little-sql's README has no description yet, so listing them would claim work that isn't there; per "Done when" (shipped projects only) they are left out until each ships.
+
+**P27. Full redo around proof (owner, 2026-12-14: "i dont really like my current github profile").**
+- Pitch: "I build software you can see inside." The hero keeps the credits-card frame and the creator art and adds a test-runner panel with three checked results (Glass 65,199/65,199 WebAssembly spec commands, safe-regex 7,606,021 differential checks vs V8, MossPDF 36 tools with no uploads). Each figure is copied from that project's README; change `PROOF` in `intro.mjs` only when the README changes.
+- Pins and order: glass-compiler, safe-regex, mosspdf, black-hole, sg-time-machine, sdf-forge. The first four are tiles (2x2, shorter phone scroll than 3x2); the rest and `MORE` share one "Also built" table. MetaLens VGC moves from tile to table (fandom on the first screen, P13); its disclaimer stays in the small print.
+- The vwesley.dev brand card moves from the top to the end ("More on my website"); the nav row already links the site first. Nav drops Experience and Contact (both on vwesley.dev) and adds LinkedIn.
+- Employer is not named on the profile (privacy); the intro names no company.
+- Clearslip is off the list: the owner is withdrawing its store listing and may make the repo private.
+- `assets/avatar-art.png` is an optional profile picture made from the creator art (`scripts/art/avatar-art.mjs`). Uploading it is an owner step. Supersedes P20–P23 layout parts; fail-safe, host allow-list, outlined text and `?v=` hashes unchanged.
