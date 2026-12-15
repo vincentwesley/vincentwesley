@@ -22,6 +22,10 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # npm test and the build run third-party code; keep the write token out of .git/config while they do.
+          # Only the commit step below gets it.
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -29,17 +33,18 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: node scripts/build.mjs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
       # The bot commit only touches README/assets and carries [skip ci], so it can't retrigger the push path.
       - name: Commit if README or assets changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           git add README.md assets
           git diff --cached --quiet && exit 0
           git config user.name "vincentwesley"
           git config user.email "221810966+vincentwesley@users.noreply.github.com"
           git commit -m "chore: refresh profile data [skip ci]"
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:${GITHUB_REF}"
       # Inline keepalive (a public repo can't call the private house repo's reusable workflow):
       # stops GitHub disabling the weekly schedule after 60 days without commits.
       - if: github.event_name == 'schedule'
