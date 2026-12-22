@@ -16,6 +16,8 @@ test("safeUrl allow-list", () => {
   assert.ok(safeUrl("https://vincentwesley.github.io/black-hole/"));
   assert.ok(safeUrl("https://metalensvgc.pages.dev"));
   assert.ok(safeUrl("https://mosspdf.pages.dev/"));
+  assert.ok(safeUrl("https://editelier.pages.dev/"));
+  assert.equal(safeUrl("https://editelier.pages.dev.evil.com/"), null);
   assert.ok(safeUrl("https://devpulse.vwesley.workers.dev/x"));
   assert.ok(safeUrl("https://github.com/vincentwesley/a"));
   assert.equal(safeUrl("https://other.pages.dev"), null);
@@ -75,6 +77,7 @@ test("pins: 6 in pin order, first 4 featured with captures, social for all, none
   assert.ok(PROJECTS.every((p) => p.social && p.tag.length <= 34), "social missing or tagline over 34 chars");
   for (const m of FEATURED) for (const t of ["dark", "light"]) assert.ok(existsSync(new URL(`../${shotFile(m, t)}`, import.meta.url)), `${m.name}: ${t} capture missing`);
   assert.ok(!MORE.some((m) => PROJECTS.some((p) => p.name === m.name) || m.name === "vwesley.dev"), "a project is listed twice");
+  assert.equal(MORE[0].name, "editelier", "Editelier (Lead tier) opens the Also built list after the pins");
   assert.ok(PROJECTS.every((p) => !isShown(new Map(), p)));
   assert.equal(linkOf(new Map(), PROJECTS[0]), "https://github.com/vincentwesley/glass-compiler");
 });

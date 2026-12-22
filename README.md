@@ -25,6 +25,7 @@ I build tools you can open up and watch work: a compiler and WebAssembly VM, a r
 | :-- | :-- |
 | **[SG Time Machine](https://vincentwesley.github.io/sg-time-machine/)** | Singapore’s live open data, archived on a time slider |
 | **[SDF Forge](https://vincentwesley.github.io/sdf-forge/)** | Build 3D shapes from nodes, then 3D-print them |
+| **[Editelier](https://github.com/vincentwesley/editelier)** | A free Windows video and photo editor that runs on your device, with no account and no watermark |
 | **[LLM Microscope](https://github.com/vincentwesley/llm-microscope)** | GPT-2 running in your browser, with its attention on show |
 | **[Squeeze](https://github.com/vincentwesley/squeeze)** | DEFLATE, zlib, gzip and PNG written from scratch in TypeScript |
 | **[Koi Pond](https://vincentwesley.github.io/koi-pond/)** | A WebGL koi pond with ripples you make yourself |

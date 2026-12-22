@@ -20,6 +20,7 @@ export const FEATURED = PROJECTS.slice(0, FEATURED_COUNT);
 
 // Rest of the "Also built" table, after the non-featured pins (live link if up, else the repo). `line` also feeds the "Now" sentence.
 export const MORE = [
+  { name: "editelier", title: "Editelier", line: "a free Windows video and photo editor that runs on your device, with no account and no watermark" },
   { name: "llm-microscope", title: "LLM Microscope", line: "GPT-2 running in your browser, with its attention on show" },
   { name: "squeeze", title: "Squeeze", line: "DEFLATE, zlib, gzip and PNG written from scratch in TypeScript" },
   { name: "koi-pond", title: "Koi Pond", line: "a WebGL koi pond with ripples you make yourself" },

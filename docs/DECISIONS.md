@@ -92,3 +92,6 @@ The tracker asked for MossPDF, Squeeze, Little SQL and Editelier. MossPDF (live 
 - Employer is not named on the profile (privacy); the intro names no company.
 - Clearslip is off the list: the owner is withdrawing its store listing and may make the repo private.
 - `assets/avatar-art.png` is an optional profile picture made from the creator art (`scripts/art/avatar-art.mjs`). Uploading it is an owner step. Supersedes P20–P23 layout parts; fail-safe, host allow-list, outlined text and `?v=` hashes unchanged.
+
+**P28. Editelier joins the "Also built" table, first after the pins (23 Dec 2026).**
+Vin's project tracker now ranks Editelier tier 1 (Lead), and it has shipped: v0.5.0 is released on GitHub and editelier.pages.dev is its live landing page. P26's reason for leaving it out (an M0 scaffold) no longer holds. It gets a table row, not a tile, because a tile needs new dark and light captures of a live site, which the weekly build doesn't take. `editelier.pages.dev` joins the host allow-list; until DevPulse reports the live URL, the row links the repo.
