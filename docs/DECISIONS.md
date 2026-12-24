@@ -32,6 +32,7 @@ Each is live with 100% 30-day uptime, polished, and visually or technically stri
 **P10. "More from the atelier" lists glass-compiler, sg-time-machine, koi-pond, devpulse and the Chrome extensions.**
 These are real, public projects that are either live or released. Pagehold ("coming soon") and little-sql (a stub) are left out until they're finished.
 Synthwave Drive was removed from the profile at the owner's request on 11 Dec 2026.
+sg-rail, AccessEase and gfx-kit were scrapped by the owner on 12 Dec 2026; AccessEase was dropped from repo-surface.md (the other two were never listed).
 
 **P11. Pins, in order: black-hole, sdf-forge, MetaLensVGC, safe-regex, glass-compiler, sg-time-machine.**
 Skimmers read pins first (RESEARCH §7). This order leads with the strongest visual and ends with data. llm-microscope would qualify, but its Pages site is down.
@@ -80,3 +81,20 @@ The vwesley.dev brand card carries the </Atelier> logo, so the footer logo is re
 
 **P25. Theme-matched screenshots, captured locally; DevPulse screenshots dropped.**
 The dark tile embeds a dark-mode capture and the light tile a light-mode one (`assets/shots-src/<name>-{dark,light}.webp`, 1600x900). They are made by hand with `node scripts/art/capture.mjs` (playwright, local only, never CI) by forcing each site's own theme key, then sharp-cropped to 800x450 by the build. DevPulse stays for live/up and links only; its screenshot download, `shotFile` and `assets/shots/` are gone. `social.mjs` uses the dark captures.
+
+**P26. MossPDF and Squeeze join "More projects"; Editelier and little-sql wait until they ship (2026-12-12).**
+The tracker asked for MossPDF, Squeeze, Little SQL and Editelier. MossPDF (live at mosspdf.pages.dev) and Squeeze (live at vincentwesley.github.io/squeeze) are shipped, so they are added to `MORE` with lines taken from their own READMEs, and `mosspdf.pages.dev` joins the link allow-list. Editelier is an early scaffold (its README says "Status: early scaffold (M0)") and little-sql's README has no description yet, so listing them would claim work that isn't there; per "Done when" (shipped projects only) they are left out until each ships.
+
+**P27. Full redo around proof (owner, 2026-12-14: "i dont really like my current github profile").**
+- Pitch: "I build software you can see inside." The hero keeps the credits-card frame and the creator art and adds a test-runner panel with three checked results (Glass 65,199/65,199 WebAssembly spec commands, safe-regex 7,606,021 differential checks vs V8, MossPDF 36 tools with no uploads). Each figure is copied from that project's README; change `PROOF` in `intro.mjs` only when the README changes.
+- Pins and order: glass-compiler, safe-regex, mosspdf, black-hole, sg-time-machine, sdf-forge. The first four are tiles (2x2, shorter phone scroll than 3x2); the rest and `MORE` share one "Also built" table. MetaLens VGC moves from tile to table (fandom on the first screen, P13); its disclaimer stays in the small print.
+- The vwesley.dev brand card moves from the top to the end ("More on my website"); the nav row already links the site first. Nav drops Experience and Contact (both on vwesley.dev) and adds LinkedIn.
+- Employer is not named on the profile (privacy); the intro names no company.
+- Clearslip is off the list: the owner is withdrawing its store listing and may make the repo private.
+- `assets/avatar-art.png` is an optional profile picture made from the creator art (`scripts/art/avatar-art.mjs`). Uploading it is an owner step. Supersedes P20–P23 layout parts; fail-safe, host allow-list, outlined text and `?v=` hashes unchanged.
+
+**P28. Editelier joins the "Also built" table, first after the pins (23 Dec 2026).**
+Vin's project tracker now ranks Editelier tier 1 (Lead), and it has shipped: v0.5.0 is released on GitHub and editelier.pages.dev is its live landing page. P26's reason for leaving it out (an M0 scaffold) no longer holds. It gets a table row, not a tile, because a tile needs new dark and light captures of a live site, which the weekly build doesn't take. `editelier.pages.dev` joins the host allow-list; until DevPulse reports the live URL, the row links the repo.
+
+**P29. The list comes from Vin Context (25 Dec 2026).**
+`scripts/from-context.mjs` reads vin-context's `projects.yaml` and writes `scripts/context.json`: name, status and address of the public projects only (vin-context is private, so nothing about a private project may land here). The build shows a project only if it is in that file, and uses its address when DevPulse has none, so Editelier's row now opens its landing page. The one-line descriptions and the order stay in `projects.mjs`, because Vin Context holds facts only. Tests fail when a listed project isn't public there, when a shipped public one has no line, or when the README differs from what the scripts make. `node scripts/build.mjs --offline` rebuilds without the network. Little SQL joined the table; MossPDF's count is 30 tools (v3 folded several of the old 36 into one another), as in its README.
