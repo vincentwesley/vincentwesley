@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc } from "./lib/svg.mjs";
-import { PROJECTS, MORE, OWNER, SITE } from "./projects.mjs";
+import { PROJECTS, FEATURED, MORE, OWNER, SITE } from "./projects.mjs";
 import intro from "./art/intro.mjs";
 import tile from "./art/tile.mjs";
 import site from "./art/site.mjs";
@@ -14,7 +14,7 @@ import site from "./art/site.mjs";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DEVPULSE = "https://devpulse.vwesley.workers.dev";
 const NAME_RE = /^[A-Za-z0-9._-]{1,100}$/;
-const HOSTS = new Set(["vincentwesley.github.io", "metalensvgc.pages.dev", "devpulse.vwesley.workers.dev", "vwesley.dev", "github.com"]);
+const HOSTS = new Set(["vincentwesley.github.io", "metalensvgc.pages.dev", "mosspdf.pages.dev", "editelier.pages.dev", "devpulse.vwesley.workers.dev", "vwesley.dev", "github.com"]);
 
 // ---------- pure helpers (unit-tested) ----------
 export const mdEsc = (s) => String(s ?? "").replace(/[\\[\]()<>`*_|]/g, "\\$&");
@@ -97,17 +97,24 @@ export const isShown = (by, m) => by.has(m.name) && !by.get(m.name).archived;
 /** Live URL if up, else the repo. */
 export const linkOf = (by, m) => (by.get(m.name)?.up && by.get(m.name).url ? by.get(m.name).url : repoUrl(m.name));
 
+/** "Also built" rows: pinned projects without a tile, then MORE. Markdown table, every cell escaped. */
+export function alsoTable(by) {
+  const rows = [...PROJECTS.slice(FEATURED.length), ...MORE].filter((m) => isShown(by, m));
+  if (!rows.length) return null;
+  return ["| Project | What it is |", "| :-- | :-- |", ...rows.map((m) => `| **[${mdEsc(m.title)}](${linkOf(by, m)})** | ${mdEsc(m.line.charAt(0).toUpperCase() + m.line.slice(1))} |`)].join("\n");
+}
+
 function blocks(by) {
   const b = {};
-  b.intro = pic("intro", "Hi, I’m Vin, a software engineer in Singapore. I make small, fast web apps that run in your browser. Vin’s Atelier.", "https://vwesley.dev");
-  b.site = pic(SITE.name, SITE.alt, SITE.link); // not in DevPulse: always shown, full width
-  const tiles = PROJECTS.filter((m) => isShown(by, m)).map((m) => pic(`tiles/${m.name}`, `${m.title}: ${m.line}`, linkOf(by, m), "49.3%")); // 2 x 49.3% + the joining space still fits one row at 375px, and sits ~4px inside the banner at 1280
+  b.intro = pic("intro", "Hi, I’m Vin, a software engineer in Singapore. I build software you can see inside. A compiler that passes 65,199 of 65,199 WebAssembly spec checks, a regex engine fuzzed 7,606,021 times against V8, and 36 PDF tools that upload nothing.", "https://vwesley.dev");
+  b.site = pic(SITE.name, SITE.alt, SITE.link); // not in DevPulse: always shown, full width, closes the page
+  const tiles = FEATURED.filter((m) => isShown(by, m)).map((m) => pic(`tiles/${m.name}`, `${m.title}: ${m.line}`, linkOf(by, m), "49.3%")); // 2 x 49.3% + the joining space still fits one row at 375px, and sits ~4px inside the banner at 1280
   const now = pickNow(by, [...PROJECTS, ...MORE]);
-  b.now = now ? `**Now:** working on [${mdEsc(now.title)}](${linkOf(by, now)})${now.line ? `, ${now.line}` : ""}.` : null;
-  b.built = tiles.every(Boolean)
+  b.now = now ? `**Now:** working on [${mdEsc(now.title)}](${linkOf(by, now)}), ${mdEsc(now.line)}.` : null;
+  b.built = tiles.length && tiles.every(Boolean)
     ? Array.from({ length: Math.ceil(tiles.length / 2) }, (_, k) => `<p align="center">${tiles.slice(k * 2, k * 2 + 2).join(" ")}</p>`).join("\n\n")
     : null;
-  b.also = MORE.filter((m) => isShown(by, m)).map((m) => `- **[${mdEsc(m.title)}](${linkOf(by, m)})**: ${mdEsc(m.line)}`).join("\n");
+  b.also = alsoTable(by);
   return b;
 }
 
@@ -119,7 +126,7 @@ async function main() {
   const writes = new Map(); // committed code: a render failure is a bug, fail loudly
   for (const t of ["dark", "light"]) writes.set(`assets/intro-${t}.svg`, await intro(t));
   for (const t of ["dark", "light"]) writes.set(`assets/${SITE.name}-${t}.svg`, await site(t, SITE));
-  for (const m of PROJECTS) {
+  for (const m of FEATURED) {
     if (!isShown(by, m)) continue;
     for (const t of ["dark", "light"]) {
       const buf = await shotWebp(readFileSync(resolve(ROOT, shotFile(m, t))), m.focus); // theme-matched capture: dark tile gets the dark shot
