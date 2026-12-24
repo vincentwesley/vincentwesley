@@ -1,7 +1,8 @@
 ## Status
 - Status: In review
-- Updated: 2026-12-23
-- This session (23 Dec, draft into the redo's branch): Editelier added first in `MORE` (Vin's tracker tier 1 Lead; v0.5.0 released, landing page live), `editelier.pages.dev` on the link allow-list (P28). Until DevPulse has its live URL the row links the repo.
+- Updated: 2026-12-24
+- This session (24 Dec, builder): the open PRs (#4 and #6 profile redo, #5 weekly build's permissions) are now one draft, so Vin merges once; #2 and #3 are inside #4 and get closed.
+- Earlier (23 Dec, draft into the redo's branch): Editelier added first in `MORE` (Vin's tracker tier 1 Lead; v0.5.0 released, landing page live), `editelier.pages.dev` on the link allow-list (P28). Until DevPulse has its live URL the row links the repo.
 - Earlier session (14 Dec): full redo on Vin's ask (P27): proof hero, 4 featured tiles, "Also built" table, "How I work", site card moved to the end; MossPDF captures; avatar option `assets/avatar-art.png`
 - Next step: after merge, check the Monday build kept the README stable; add little-sql to `MORE` once its README describes it (Editelier added 23 Dec)
 - Waiting on Vin: review and merge the redo PR (it supersedes the MossPDF and AccessEase PRs); owner steps (pins, bio, avatar) are in the PR
