@@ -1,4 +1,6 @@
 // Profile build: DevPulse (live/up, links) + committed captures (assets/shots-src, refresh: scripts/art/capture.mjs) -> assets/intro-*.svg, assets/tiles/*.svg, README GEN blocks.
+// Which projects are public, and their live address when DevPulse has none: scripts/context.json (from Vin Context, scripts/from-context.mjs).
+// `--offline` builds from context.json alone (no network); the "Now" line then stays as committed.
 // Fail safe: any fetch/parse problem (network data only) keeps every committed file as-is and exits 0.
 // Deterministic: no timestamps; same inputs give identical bytes.
 import { createHash } from "node:crypto";
@@ -13,6 +15,8 @@ import site from "./art/site.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DEVPULSE = "https://devpulse.vwesley.workers.dev";
+/** Public projects from Vin Context, by repo name. */
+export const CONTEXT = new Map(JSON.parse(readFileSync(new URL("./context.json", import.meta.url), "utf8")).map((p) => [p.name, p]));
 const NAME_RE = /^[A-Za-z0-9._-]{1,100}$/;
 const HOSTS = new Set(["vincentwesley.github.io", "metalensvgc.pages.dev", "mosspdf.pages.dev", "editelier.pages.dev", "devpulse.vwesley.workers.dev", "vwesley.dev", "github.com"]);
 
@@ -84,15 +88,27 @@ async function collect() {
   if (!r.ok) throw new Error(`devpulse ${r.status}`);
   const projects = parseProjects(await r.json());
   if (!projects.length) throw new Error("DevPulse payload empty");
-  const by = new Map(projects.map((p) => [p.name, p]));
-  return { by };
+  return { by: withContext(projects) };
+}
+
+/**
+ * DevPulse's facts laid over Vin Context's. A project shows only when Vin Context says it is public; its context address counts
+ * as up unless DevPulse knows an address of its own (then DevPulse's word on up or down wins).
+ */
+export function withContext(projects, context = CONTEXT) {
+  const seen = new Map(projects.map((p) => [p.name, p]));
+  return new Map([...context.values()].map((c) => {
+    const p = seen.get(c.name) ?? { name: c.name, url: null, up: false, archived: false, pushed: 0 };
+    const live = p.url ? null : c.live && safeUrl(c.live);
+    return [c.name, live ? { ...p, url: live, up: true } : p];
+  }));
 }
 
 // ---------- build ----------
 const rd = (rel) => (existsSync(resolve(ROOT, rel)) ? readFileSync(resolve(ROOT, rel)) : null);
 const repoUrl = (n) => `https://github.com/${OWNER}/${n}`;
 
-/** Shown unless DevPulse lacks it or it is archived. */
+/** Shown unless Vin Context lacks it (private or gone) or DevPulse says it is archived. */
 export const isShown = (by, m) => by.has(m.name) && !by.get(m.name).archived;
 /** Live URL if up, else the repo. */
 export const linkOf = (by, m) => (by.get(m.name)?.up && by.get(m.name).url ? by.get(m.name).url : repoUrl(m.name));
@@ -104,9 +120,9 @@ export function alsoTable(by) {
   return ["| Project | What it is |", "| :-- | :-- |", ...rows.map((m) => `| **[${mdEsc(m.title)}](${linkOf(by, m)})** | ${mdEsc(m.line.charAt(0).toUpperCase() + m.line.slice(1))} |`)].join("\n");
 }
 
-function blocks(by) {
+export function blocks(by) {
   const b = {};
-  b.intro = pic("intro", "Hi, I’m Vin, a software engineer in Singapore. I build software you can see inside. A compiler that passes 65,199 of 65,199 WebAssembly spec checks, a regex engine fuzzed 7,606,021 times against V8, and 36 PDF tools that upload nothing.", "https://vwesley.dev");
+  b.intro = pic("intro", "Hi, I’m Vin, a software engineer in Singapore. I build software you can see inside. A compiler that passes 65,199 of 65,199 WebAssembly spec checks, a regex engine fuzzed 7,606,021 times against V8, and 30 PDF tools that upload nothing.", "https://vwesley.dev");
   b.site = pic(SITE.name, SITE.alt, SITE.link); // not in DevPulse: always shown, full width, closes the page
   const tiles = FEATURED.filter((m) => isShown(by, m)).map((m) => pic(`tiles/${m.name}`, `${m.title}: ${m.line}`, linkOf(by, m), "49.3%")); // 2 x 49.3% + the joining space still fits one row at 375px, and sits ~4px inside the banner at 1280
   const now = pickNow(by, [...PROJECTS, ...MORE]);
@@ -120,7 +136,7 @@ function blocks(by) {
 
 async function main() {
   let by;
-  try { ({ by } = await collect()); }
+  try { ({ by } = process.argv.includes("--offline") ? { by: withContext([]) } : await collect()); }
   catch (e) { console.log(`build skipped (fail safe, committed files kept): ${e.message}`); return; }
 
   const writes = new Map(); // committed code: a render failure is a bug, fail loudly

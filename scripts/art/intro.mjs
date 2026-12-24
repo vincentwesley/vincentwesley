@@ -17,7 +17,7 @@ const MONO = { family: "JetBrains Mono", weight: 500, size: 16 };
 export const PROOF = [
   { text: "65,199/65,199 Wasm spec commands", by: "glass" },
   { text: "7,606,021 regex checks vs V8", by: "safe-regex" },
-  { text: "36 PDF tools, 0 files uploaded", by: "mosspdf" },
+  { text: "30 PDF tools, 0 files uploaded", by: "mosspdf" },
 ];
 
 let artUri;
